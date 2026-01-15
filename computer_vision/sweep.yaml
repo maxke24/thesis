@@ -1,0 +1,23 @@
+method: bayes
+project: carla_yolo
+metric:
+  name: metrics/mAP50
+  goal: maximize
+parameters:
+  batch:
+    values: [8, 16, 32]
+  epochs:
+    value: 10
+  lr0:
+    min: 0.001
+    max: 0.01
+  momentum:
+    min: 0.6
+    max: 0.95
+  weight_decay:
+    min: 0.0005
+    max: 0.01
+early_terminate:
+  type: hyperband
+  min_iter: 3
+program: sweep_train.py
